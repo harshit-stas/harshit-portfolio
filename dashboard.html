@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live programme dashboard | Harshit Raman</title>
+<meta name="description" content="Interactive programme funnel dashboard on a synthetic 116-college dataset: filters, KPIs, trends and colleges ranked by certifications.">
+<meta name="theme-color" content="#0e1526">
+<link rel="canonical" href="https://harshit-portfolio-swart-seven.vercel.app/dashboard.html">
+<meta property="og:title" content="Live programme dashboard — Harshit Raman"><meta property="og:image" content="https://harshit-portfolio-swart-seven.vercel.app/img/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;650;700;750&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=3">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr scrolled" id="hdr"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mono">HR</span>Harshit Raman</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="index.html#capabilities">Capabilities</a><a href="index.html#work">Case studies</a><a href="index.html#code">Code</a><a href="index.html#about">Experience</a><a href="index.html#contact">Contact</a><a href="assets/Harshit_Raman_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn" href="https://cal.com/harshit-raman-jlm22s/program-discussion" target="_blank" rel="noopener">Book a call</a></nav>
+</div></header>
+<main id="main" class="dash">
+  <div class="wrap">
+    <div class="dash-top">
+      <div><div class="kicker">Live demo</div><h1>Programme funnel dashboard</h1><p class="muted" style="margin:8px 0 0;max-width:62ch">A browser rebuild of the monthly report I produce for 116 colleges. <b>Every number here is synthetic</b>: the structure, definitions and ranking logic match the real report, but no real college data is shown.</p></div>
+      <span class="note">Synthetic dataset · 116 colleges · 5 courses · Jan–Nov</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filters">
+      <label>As of month<select id="fMonth"></select></label>
+      <label>Course<select id="fCourse"><option value="-1">All courses</option></select></label>
+      <label>College type<select id="fType"><option value="">All types</option><option>Government</option><option>Private</option></select></label>
+      <label>District<select id="fDist"><option value="">All districts</option></select></label>
+      <button class="btn ghost" id="reset" type="button">Reset</button>
+    </div>
+    <div class="grid4" id="kpis" aria-live="polite"></div>
+    <div class="grid2">
+      <div class="card chart"><h2>Cumulative funnel by month <small>Enrolled · Active · Certified</small></h2><p class="chart-q">Is the programme growing, and is conversion keeping pace with enrolment?</p><svg id="trend" role="img" aria-label="Monthly cumulative trend"></svg><div class="tags" style="margin-top:6px"><span class="tag"><span style="color:#aab6f2" aria-hidden="true">●&nbsp;</span>Enrolled</span><span class="tag"><span style="color:#5a6ff0" aria-hidden="true">●&nbsp;</span>Active</span><span class="tag"><span style="color:#ff6a45" aria-hidden="true">●&nbsp;</span>Certified</span></div></div>
+      <div class="card"><h2>Certifications by district <small>top 8</small></h2><p class="chart-q">Where are certifications concentrated?</p><div id="dist"></div></div>
+    </div>
+    <div class="insight" id="insight" style="margin-bottom:14px"></div>
+    <div class="card">
+      <h2>Colleges ranked <small id="rankNote">by certifications · click a column to sort</small></h2><p class="chart-q">Which colleges deliver the most certified students, and which need a follow-up call?</p><label style="display:block;margin-bottom:12px">Find a college<input class="search" id="q" type="search" placeholder="Type a college or district" autocomplete="off"></label>
+      <div class="tbl-wrap"><table class="rank" id="rank"><thead><tr>
+        <th scope="col">#</th><th scope="col" data-s="name">College</th><th scope="col" data-s="type">Type</th>
+        <th scope="col" data-s="e" class="num">Enrolled</th><th scope="col" data-s="ap" class="num">Active %</th><th scope="col" data-s="c" class="num" aria-sort="descending">Certified ▾</th><th scope="col" data-s="cp" class="num">Cert. %</th><th scope="col">Flag</th>
+      </tr></thead><tbody></tbody></table></div>
+      <button class="btn ghost" id="more" type="button" style="margin-top:14px">Show all colleges</button>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>Built by Harshit Raman · synthetic data for demonstration</span><span><a href="index.html">Back to portfolio</a></span></div></footer>
+<script src="js/main.js?v=3" defer></script>
+<script src="js/dashboard.js?v=3" defer></script>
+</body>
+</html>
