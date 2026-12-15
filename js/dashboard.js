@@ -15,6 +15,7 @@ function init(){
   ["fMonth","fCourse","fType","fDist"].forEach(id=>$("#"+id).addEventListener("change",()=>{showAll=false;render()}));
   $("#reset").addEventListener("click",()=>{$("#fMonth").value=D.months.length-1;$("#fCourse").value=-1;$("#fType").value="";$("#fDist").value="";showAll=false;render()});
   $("#more").addEventListener("click",()=>{showAll=!showAll;render()});
+  $("#q").addEventListener("input",()=>render());
   document.querySelectorAll("#rank th[data-s]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.s;sortDir=(sortKey===k)?-sortDir:(k==="name"||k==="type"?1:-1);sortKey=k;render()}));
   new ResizeObserver(()=>D&&drawTrend()).observe($("#trend"));
   render();
@@ -42,9 +43,10 @@ function render(){
   list.forEach(x=>{x.flag=x.e>=medE&&x.ap<45?"Low activation":(x.ap>=45&&x.cp<pct(cur.C,cur.E)*.6&&x.a>=20?"Stalls before finishing":"")});
   list.sort((a,b)=>{const va=a[sortKey],vb=b[sortKey];return(typeof va==="string"?va.localeCompare(vb):va-vb)*sortDir});
   document.querySelectorAll("#rank th[data-s]").forEach(th=>{const on=th.dataset.s===sortKey;th.textContent=th.textContent.replace(/ [▾▴]$/,"")+(on?(sortDir<0?" ▾":" ▴"):"");on?th.setAttribute("aria-sort",sortDir<0?"descending":"ascending"):th.removeAttribute("aria-sort")});
-  const rows=showAll?list:list.slice(0,15);
+  const term=($("#q").value||"").trim().toLowerCase();const shown=term?list.filter(x=>(x.name+" "+x.district).toLowerCase().includes(term)):list;
+  const rows=(showAll||term)?shown:shown.slice(0,15);
   $("#rank tbody").innerHTML=rows.map(x=>`<tr><td>${x.rank}</td><td>${esc(x.name)}<div class="muted" style="font-size:12px">${esc(x.district)}</div></td><td>${x.type}</td><td class="num">${fmt(x.e)}</td><td class="num">${x.ap.toFixed(0)}%</td><td class="num"><b>${fmt(x.c)}</b></td><td class="num">${x.cp.toFixed(0)}%</td><td>${x.flag?`<span class="tag" style="background:#fff1ec;border-color:#ffd3c4;color:#a33a1e">${x.flag}</span>`:""}</td></tr>`).join("")||`<tr><td colspan="8" class="muted">No colleges match these filters.</td></tr>`;
-  $("#more").style.display=list.length>15?"":"none";$("#more").textContent=showAll?"Show top 15":`Show all ${list.length} colleges`;
+  $("#more").style.display=(shown.length>15&&!term)?"":"none";$("#more").textContent=showAll?"Show top 15":`Show all ${list.length} colleges`;
   // insight
   const low=list.filter(x=>x.flag==="Low activation").sort((a,b)=>b.e-a.e),stall=list.filter(x=>x.flag==="Stalls before finishing");
   const leader=byCert[0];

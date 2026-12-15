@@ -22,8 +22,8 @@ const views={
   impact:{h:'I turn messy programme data into <em>decisions that reach students.</em>',
     l:"I work with Cisco Networking Academy's partner colleges across India, building the funnels, dashboards and trackers that show who is enrolling, who is progressing and where to step in.",
     order:["sbte","redington","tnsdc","zoho"]},
-  business:{h:'I turn messy operational data into <em>dashboards teams actually use.</em>',
-    l:"I built a CRM pipeline from zero for 300+ partner colleges, automated a 116-college monthly report, and ran a Power BI dashboard that a state programme relied on for a year.",
+  business:{h:'I turn complex data into <em>better business decisions.</em>',
+    l:"I work where data analytics, business intelligence and operations meet: reporting systems, dashboards and data workflows that help organisations understand performance, improve processes and decide with confidence.",
     order:["zoho","tnsdc","sbte","redington"]}};
 const pill=$("#pill"),tbtns=$$(".toggle button"),h1=$("#h1"),lead=$("#lead"),cases=$("#cases");
 function placePill(){const b=tbtns.find(x=>x.getAttribute("aria-pressed")==="true");if(b&&pill){pill.style.width=b.offsetWidth+"px";pill.style.transform=`translateX(${b.offsetLeft-4}px)`}}
@@ -57,7 +57,7 @@ if($("#hfun")){
 
 /* code samples */
 const CODE={
- sql:{d:"Rank colleges by certifications for the latest month, with conversion rates and a flag for low activity.",link:["https://github.com/harshit-stas/udise-enrollment-sql-analytics","More SQL on GitHub →"],
+ sql:{d:"Rank colleges by certifications for the latest month, with conversion rates and a flag for low activity.",link:["https://github.com/harshit-stas/udise-enrollment-sql-analytics/blob/main/q2_district_rankings.sql","Similar query on GitHub: q2_district_rankings.sql →"],
  t:`<span class="c">-- Latest month: one row per college, ranked by certifications</span>
 <span class="k">WITH</span> latest <span class="k">AS</span> (
   <span class="k">SELECT</span> college_id,
@@ -79,7 +79,7 @@ const CODE={
 <span class="k">FROM</span>   latest l
 <span class="k">JOIN</span>   colleges c <span class="k">ON</span> c.college_id = l.college_id
 <span class="k">ORDER BY</span> cert_rank;`},
- dax:{d:"Core Power BI measures behind a college-wise funnel: counts, conversion and month-on-month change.",link:["https://github.com/harshit-stas","GitHub profile →"],
+ dax:{d:"Core Power BI measures behind a college-wise funnel: counts, conversion and month-on-month change.",link:["case-studies/skills-dashboard.html","Used in: Power BI dashboard case study →"],
  t:`<span class="c">// Funnel counts at the latest month in the current filter context</span>
 <span class="f">Enrolled</span> =
 <span class="k">VAR</span> LastMonth = <span class="f">MAX</span> ( Progress[ReportMonth] )
@@ -97,7 +97,7 @@ const CODE={
 <span class="k">VAR</span> PrevMonth =
     <span class="f">CALCULATE</span> ( [Certified], <span class="f">DATEADD</span> ( 'Date'[Date], <span class="n">-1</span>, <span class="k">MONTH</span> ) )
 <span class="k">RETURN</span> ThisMonth - PrevMonth`},
- py:{d:"Merge a month of raw dashboard exports into one clean table: standardise columns, drop duplicates, attach college master data.",link:["https://github.com/harshit-stas/udise-etl-pipeline","ETL pipeline on GitHub →"],
+ py:{d:"Merge a month of raw dashboard exports into one clean table: standardise columns, drop duplicates, attach college master data.",link:["https://github.com/harshit-stas/udise-etl-pipeline/blob/main/etl_pipeline.py","Full pipeline on GitHub: etl_pipeline.py →"],
  t:`<span class="k">import</span> pandas <span class="k">as</span> pd
 <span class="k">from</span> pathlib <span class="k">import</span> Path
 
